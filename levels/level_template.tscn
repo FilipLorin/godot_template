@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://caiyltwb7st2i"]
+
+[ext_resource type="PackedScene" uid="uid://8hcr2io32ule" path="res://assets/models/KayKit_Prototype_Bits_1.1_FREE/Assets/fbx/Barrel_A.fbx" id="1_gup2b"]
+[ext_resource type="PackedScene" uid="uid://bgs27jk5v4vu8" path="res://assets/models/KayKit_Prototype_Bits_1.1_FREE/Assets/fbx/Can_B.fbx" id="2_skox6"]
+[ext_resource type="PackedScene" uid="uid://bjgy7er37jd14" path="res://assets/models/KayKit_Prototype_Bits_1.1_FREE/Assets/fbx/Box_C.fbx" id="3_13k7l"]
+[ext_resource type="PackedScene" uid="uid://j8naatfdagvr" path="res://assets/models/KayKit_Prototype_Bits_1.1_FREE/Assets/fbx(unity)/Pillar_A.fbx" id="4_13k7l"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2gehx"]
+
+[sub_resource type="Sky" id="Sky_w1p8k"]
+sky_material = SubResource("ProceduralSkyMaterial_2gehx")
+
+[sub_resource type="Environment" id="Environment_u716c"]
+background_mode = 2
+sky = SubResource("Sky_w1p8k")
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_read_sky_light = false
+glow_enabled = true
+fog_enabled = true
+fog_sun_scatter = 0.3
+fog_density = 0.008
+fog_sky_affect = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vgt4e"]
+albedo_color = Color(0.010679109, 0.22916669, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kabch"]
+material = SubResource("StandardMaterial3D_vgt4e")
+size = Vector2(20, 20)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_kabch"]
+
+[node name="LevelTemplate" type="Node3D" unique_id=1403970462]
+
+[node name="Environment" type="Node3D" parent="." unique_id=225824271]
+
+[node name="Sun" type="DirectionalLight3D" parent="Environment" unique_id=1495246706]
+transform = Transform3D(0.9907851, 5.920405e-09, -0.13544308, 0.13544308, -4.3308592e-08, 0.9907851, 0, -1, -4.371139e-08, 0, 4.6543226, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=44363753]
+environment = SubResource("Environment_u716c")
+
+[node name="Floor" type="Node3D" parent="Environment" unique_id=1645871906]
+
+[node name="Mesh" type="MeshInstance3D" parent="Environment/Floor" unique_id=1620746545]
+mesh = SubResource("PlaneMesh_kabch")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Floor" unique_id=28368625]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor/StaticBody3D" unique_id=955530402]
+shape = SubResource("WorldBoundaryShape3D_kabch")
+debug_fill = false
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Environment/Floor" unique_id=591366164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.366015, 0.52700496, -1.5581393)
+light_color = Color(0.8854167, 0.7947582, 0.44802436, 1)
+light_energy = 2.026
+shadow_enabled = true
+distance_fade_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1059180169]
+transform = Transform3D(1, 0, 0, 0, 0.96524507, 0.26134637, 0, -0.26134637, 0.96524507, 0, 0.9226806, 0)
+current = true
+
+[node name="Barrel_A" parent="." unique_id=1562525015 instance=ExtResource("1_gup2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50000006, -2.4925392)
+
+[node name="Can_B" parent="." unique_id=1908423408 instance=ExtResource("2_skox6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0980663, 0, -1.5775261)
+
+[node name="Box_C" parent="." unique_id=104170668 instance=ExtResource("3_13k7l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68014336, 0, -1.5878999)
+
+[node name="Pillar_A" parent="." unique_id=1033228202 instance=ExtResource("4_13k7l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2463617, 0, -3.5409606)
