@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://big65s2psd463"]
+
+[ext_resource type="Script" uid="uid://dc745lvaosgol" path="res://common/player.gd" id="1_ue0rj"]
+[ext_resource type="PackedScene" uid="uid://bnqpsehhtss72" path="res://common/components/movement_component.tscn" id="2_0ndyg"]
+[ext_resource type="PackedScene" uid="uid://bwimjl1tpj23i" path="res://common/components/health_component.tscn" id="3_wxn45"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k1e7w"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_010j1"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1003932733]
+script = ExtResource("1_ue0rj")
+
+[node name="PlayerHitbox" type="CollisionShape3D" parent="." unique_id=2142760597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_k1e7w")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=77938760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0429506, 0)
+mesh = SubResource("CylinderMesh_010j1")
+
+[node name="MovementComponent" parent="." unique_id=2041933164 instance=ExtResource("2_0ndyg")]
+
+[node name="HealthComponent" parent="." unique_id=1232282289 instance=ExtResource("3_wxn45")]

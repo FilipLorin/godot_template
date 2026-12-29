@@ -45,27 +45,27 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=44363753]
 environment = SubResource("Environment_u716c")
 
-[node name="Floor" type="Node3D" parent="Environment" unique_id=1645871906]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1059180169]
+transform = Transform3D(1, 0, 0, 0, 0.87943053, 0.4760273, 0, -0.4760273, 0.87943053, 0.3232792, 3.158359, 2.3399506)
+current = true
 
-[node name="Mesh" type="MeshInstance3D" parent="Environment/Floor" unique_id=1620746545]
-mesh = SubResource("PlaneMesh_kabch")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Floor" unique_id=28368625]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor/StaticBody3D" unique_id=955530402]
-shape = SubResource("WorldBoundaryShape3D_kabch")
-debug_fill = false
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Environment/Floor" unique_id=591366164]
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=591366164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.366015, 0.52700496, -1.5581393)
 light_color = Color(0.8854167, 0.7947582, 0.44802436, 1)
 light_energy = 2.026
 shadow_enabled = true
 distance_fade_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1059180169]
-transform = Transform3D(1, 0, 0, 0, 0.96524507, 0.26134637, 0, -0.26134637, 0.96524507, 0, 0.9226806, 0)
-current = true
+[node name="Floor" type="Node3D" parent="." unique_id=1645871906]
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=1620746545]
+mesh = SubResource("PlaneMesh_kabch")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=28368625]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=955530402]
+shape = SubResource("WorldBoundaryShape3D_kabch")
+debug_fill = false
 
 [node name="Barrel_A" parent="." unique_id=1562525015 instance=ExtResource("1_gup2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50000006, -2.4925392)
